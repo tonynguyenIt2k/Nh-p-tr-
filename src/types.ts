@@ -91,6 +91,10 @@ export interface CalculationInputs {
   isIneligible30Days?: boolean; // Bán lại <= 30 ngày nhưng không đủ điều kiện nhập trả
   isCompanyVat?: boolean; // Có xuất hóa đơn VAT công ty
   isDifferentRegion?: boolean; // Bán lại trái miền (Bắc - Nam)
+
+  // Nhập đổi bù chênh sang sản phẩm khác
+  exchangeProductPrice?: number;
+  exchangeProductName?: string;
 }
 
 export interface DeductionStep {

@@ -61,6 +61,10 @@ export const SmartDateInput: React.FC<SmartDateInputProps> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     setDisplayValue(val);
+    if (!val.trim()) {
+      onChange('');
+      return;
+    }
     const parsedIso = parseSmartDate(val);
     if (parsedIso) {
       onChange(parsedIso);
@@ -70,6 +74,8 @@ export const SmartDateInput: React.FC<SmartDateInputProps> = ({
   const handleInputBlur = () => {
     if (value) {
       setDisplayValue(formatDateToVN(value));
+    } else {
+      setDisplayValue('');
     }
   };
 

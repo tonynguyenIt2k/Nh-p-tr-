@@ -11,7 +11,20 @@ interface QuickCompareTabProps {
 export const QuickCompareTab: React.FC<QuickCompareTabProps> = ({ inputs }) => {
   const policy = POLICY_DATABASE[inputs.category];
   const baseRes = calculateBuybackPrice(inputs);
-  const currentBasePrice = baseRes.basePrice || inputs.purchasePrice || 20000000;
+  const currentBasePrice = baseRes.basePrice;
+
+  if (currentBasePrice <= 0) {
+    return (
+      <article className="rounded-xl bg-white dark:bg-[#111824] border border-[#E2E8F0] dark:border-[#263244] p-6 sm:p-8 shadow-xs text-center">
+        <h2 className="font-headline text-base font-bold text-[#0F172A] dark:text-[#F1F5F9]">
+          Chưa có dữ liệu mốc ngày
+        </h2>
+        <p className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1.5">
+          Nhập giá hóa đơn hoặc giá bán hiện tại ở tab Tính giá để xem lộ trình khấu hao theo các mốc ngày.
+        </p>
+      </article>
+    );
+  }
 
   const milestones = [
     { label: 'Ngày 7 (Trong test)', days: 7 },

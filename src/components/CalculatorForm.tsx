@@ -23,6 +23,7 @@ import { SmartDateInput } from './SmartDateInput';
 import { QuickPasteModal } from './QuickPasteModal';
 import { BhmrPolicySection } from './BhmrPolicySection';
 import { parseSmartPrice } from '../utils/pasteParser';
+import { classifyProductFromText } from '../utils/productClassifier';
 
 interface CalculatorFormProps {
   inputs: CalculationInputs;
@@ -51,15 +52,19 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
   const purchasePriceInputRef = useRef<HTMLInputElement>(null);
   const currentPriceInputRef = useRef<HTMLInputElement>(null);
   const [pastePriceNotice, setPastePriceNotice] = useState<string | null>(null);
+  const [productDetectStatus, setProductDetectStatus] = useState<{
+    matched: boolean;
+    message: string;
+  } | null>(null);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [categorySearchQuery, setCategorySearchQuery] = useState('');
 
   const [pasteModalConfig, setPasteModalConfig] = useState<{
     isOpen: boolean;
-    type: 'date' | 'price';
+    type: 'date' | 'price' | 'product';
     title: string;
     fieldLabel: string;
-    targetField: 'purchaseDate' | 'returnDate' | 'purchasePrice' | 'currentMarketPrice';
+    targetField: 'purchaseDate' | 'returnDate' | 'purchasePrice' | 'currentMarketPrice' | 'productName';
   }>({
     isOpen: false,
     type: 'date',
@@ -70,11 +75,18 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
 
   const todayStr = new Date().toISOString().split('T')[0];
 
-  const purchaseDateObj = new Date(inputs.purchaseDate);
+  const hasPurchaseDate = Boolean(inputs.purchaseDate);
+  const purchaseDateObj = hasPurchaseDate ? new Date(inputs.purchaseDate) : null;
+  const isValidPurchaseDate = Boolean(purchaseDateObj && !isNaN(purchaseDateObj.getTime()));
   const returnDateObj = new Date(inputs.returnDate || todayStr);
-  const isReturnBeforePurchase = returnDateObj.getTime() < purchaseDateObj.getTime();
-  const diffTime = Math.max(0, returnDateObj.getTime() - purchaseDateObj.getTime());
-  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  const isReturnBeforePurchase = Boolean(
+    isValidPurchaseDate && purchaseDateObj && returnDateObj.getTime() < purchaseDateObj.getTime()
+  );
+  const diffTime =
+    isValidPurchaseDate && purchaseDateObj
+      ? Math.max(0, returnDateObj.getTime() - purchaseDateObj.getTime())
+      : 0;
+  const diffDays = isValidPurchaseDate ? Math.floor(diffTime / (1000 * 60 * 60 * 24)) : 0;
   const monthsPassed = Math.max(1, Math.ceil(Math.max(1, diffDays) / 30));
   const isInTest = diffDays <= selectedPolicy.testDays;
 
@@ -138,6 +150,77 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
       title: targetField === 'purchasePrice' ? 'Dán Giá Mua' : 'Dán Giá Hiện Tại',
       fieldLabel: targetField === 'purchasePrice' ? 'Giá mua trên hóa đơn' : 'Giá bán hiện tại',
       targetField,
+    });
+  };
+
+  const applyProductAutoDetect = (rawText: string, isPasteAction: boolean = false) => {
+    const trimmed = rawText.trim();
+    if (!trimmed) {
+      setProductDetectStatus(null);
+      onChange({ ...inputs, productName: '' });
+      return;
+    }
+
+    const res = classifyProductFromText(rawText, inputs.purchasePrice);
+    const next: CalculationInputs = {
+      ...inputs,
+      productName: isPasteAction ? res.cleanProductName : rawText,
+    };
+
+    if (res.category && res.category !== inputs.category) {
+      next.category = res.category;
+      next.missingAccessoriesList = [];
+      next.missingAccessoriesCount = 0;
+      next.hasOriginalBox = true;
+    }
+    if (res.condition) {
+      next.conditionAtPurchase = res.condition;
+    }
+    if (isPasteAction && res.detectedDate) {
+      next.purchaseDate = res.detectedDate;
+    }
+    if (isPasteAction && res.detectedPrice) {
+      next.purchasePrice = res.detectedPrice;
+    }
+
+    onChange(next);
+
+    if (res.matchedLabel) {
+      const details: string[] = [res.matchedLabel];
+      if (res.condition === 'used') details.push('Hàng cũ');
+      else if (res.condition === 'new') details.push('Hàng mới');
+      if (isPasteAction && res.detectedPrice) details.push(formatVND(res.detectedPrice));
+      setProductDetectStatus({
+        matched: true,
+        message: `Tự phân loại: ${details.join(' · ')}`,
+      });
+    } else {
+      setProductDetectStatus({
+        matched: false,
+        message: 'Chưa nhận diện được nhóm hàng — chọn thủ công bên dưới',
+      });
+    }
+  };
+
+  const handleTriggerPasteProduct = async () => {
+    try {
+      if (navigator?.clipboard?.readText) {
+        const text = await navigator.clipboard.readText();
+        if (text && text.trim()) {
+          applyProductAutoDetect(text, true);
+          return;
+        }
+      }
+    } catch {
+      // Clipboard blocked in iframe
+    }
+
+    setPasteModalConfig({
+      isOpen: true,
+      type: 'product',
+      title: 'Dán Tên Sản Phẩm / Hóa Đơn',
+      fieldLabel: 'Tự động nhận diện nhóm hàng, tình trạng mới/cũ, ngày & giá (nếu có)',
+      targetField: 'productName',
     });
   };
 
@@ -221,6 +304,67 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
             {selectedPolicy.testDays > 0 ? `Bao test ${selectedPolicy.testDays} ngày` : 'Theo quy chế'}
           </span>
         </header>
+
+        {/* Paste / Type Product to Auto-Classify */}
+        <div className="mb-3 flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="input-product-name"
+              className="text-[13px] font-semibold text-[#475569] dark:text-[#94A3B8]"
+            >
+              Sản phẩm (dán để tự phân loại)
+            </label>
+            {inputs.productName && (
+              <button
+                type="button"
+                onClick={() => {
+                  setProductDetectStatus(null);
+                  onChange({ ...inputs, productName: '' });
+                }}
+                className="text-xs font-medium text-[#64748B] hover:text-[#A90010] dark:hover:text-[#FF6B78] cursor-pointer"
+              >
+                Xóa
+              </button>
+            )}
+          </div>
+          <div className="relative flex items-center">
+            <input
+              id="input-product-name"
+              type="text"
+              value={inputs.productName || ''}
+              onChange={(e) => applyProductAutoDetect(e.target.value, false)}
+              onPaste={(e) => {
+                const pasted = e.clipboardData?.getData('text');
+                if (pasted && pasted.trim()) {
+                  e.preventDefault();
+                  applyProductAutoDetect(pasted, true);
+                }
+              }}
+              placeholder="VD: iPhone 16 Pro Max 256GB, MacBook Air M3 cũ, AirPods Pro 2..."
+              className="w-full min-h-10 pl-3 pr-14 py-2 rounded-lg bg-[#F8FAFC] dark:bg-[#161F2E] border border-[#E2E8F0] dark:border-[#263244] text-sm font-medium text-[#0F172A] dark:text-[#F1F5F9] placeholder-[#94A3B8] focus:outline-none focus:border-[#A90010] dark:focus:border-[#FF6B78] focus:ring-1 focus:ring-[#A90010] dark:focus:ring-[#FF6B78]"
+            />
+            <button
+              type="button"
+              onClick={handleTriggerPasteProduct}
+              title="Dán tên sản phẩm để tự phân loại"
+              className="absolute right-1.5 px-2.5 py-1 rounded-md bg-[#F1F5F9] dark:bg-[#232F42] text-[#475569] dark:text-[#CBD5E1] hover:text-[#A90010] dark:hover:text-[#FF6B78] text-xs font-semibold transition-colors cursor-pointer active:scale-95"
+            >
+              Dán
+            </button>
+          </div>
+          {productDetectStatus && inputs.productName && (
+            <div
+              className={`flex items-center gap-1.5 text-xs font-medium ${
+                productDetectStatus.matched
+                  ? 'text-[#15803D] dark:text-[#A7F3D0]'
+                  : 'text-[#B45309] dark:text-[#FDE68A]'
+              }`}
+            >
+              {productDetectStatus.matched && <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />}
+              <span>{productDetectStatus.message}</span>
+            </div>
+          )}
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           {/* Category Picker Trigger */}
@@ -407,19 +551,27 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
             </h2>
           </div>
           <div className="flex items-center gap-2 text-xs tabular-nums font-semibold">
-            <span className="text-[#0F172A] dark:text-[#F1F5F9]">
-              Đã dùng: {diffDays} ngày
-            </span>
-            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#475569]">·</span>
-            <span
-              className={
-                isInTest
-                  ? 'text-[#065F46] dark:text-[#A7F3D0]'
-                  : 'text-[#92400E] dark:text-[#FDE68A]'
-              }
-            >
-              {isInTest ? 'Trong bao test' : `Tháng thứ ${monthsPassed}`}
-            </span>
+            {isValidPurchaseDate ? (
+              <>
+                <span className="text-[#0F172A] dark:text-[#F1F5F9]">
+                  Đã dùng: {diffDays} ngày
+                </span>
+                <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#475569]">·</span>
+                <span
+                  className={
+                    isInTest
+                      ? 'text-[#065F46] dark:text-[#A7F3D0]'
+                      : 'text-[#92400E] dark:text-[#FDE68A]'
+                  }
+                >
+                  {isInTest ? 'Trong bao test' : `Tháng thứ ${monthsPassed}`}
+                </span>
+              </>
+            ) : (
+              <span className="text-[#64748B] dark:text-[#94A3B8] font-normal">
+                Chưa nhập ngày mua
+              </span>
+            )}
           </div>
         </header>
 
@@ -463,7 +615,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
             { label: '90 ngày', days: 90 },
             { label: '180 ngày', days: 180 },
           ].map((preset) => {
-            const isSelected = diffDays === preset.days;
+            const isSelected = isValidPurchaseDate && diffDays === preset.days;
             return (
               <button
                 key={preset.days}
@@ -505,7 +657,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
             </h2>
           </div>
           <span className="text-xs font-mono tabular-nums font-semibold text-[#475569] dark:text-[#94A3B8]">
-            Cơ sở: {formatVND(effectiveBasePrice)}
+            {effectiveBasePrice > 0 ? `Cơ sở: ${formatVND(effectiveBasePrice)}` : 'Chưa nhập giá'}
           </span>
         </header>
 
@@ -549,7 +701,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs tabular-nums font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-                {formatVND(inputs.purchasePrice)}
+                {inputs.purchasePrice > 0 ? formatVND(inputs.purchasePrice) : '—'}
               </span>
               <div className="flex gap-1">
                 {[
@@ -610,7 +762,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
             </div>
             <div className="flex justify-between items-center text-xs">
               <span className="font-mono tabular-nums font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-                {formatVND(inputs.currentMarketPrice)}
+                {inputs.currentMarketPrice > 0 ? formatVND(inputs.currentMarketPrice) : '—'}
               </span>
               <button
                 type="button"
@@ -802,6 +954,9 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
               [pasteModalConfig.targetField]: price,
             });
           }
+        }}
+        onApplyProduct={(rawText) => {
+          applyProductAutoDetect(rawText, true);
         }}
       />
     </div>

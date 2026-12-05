@@ -11,23 +11,18 @@ import { CalculationInputs, HistoryItem, ProductType } from './types';
 import { calculateBuybackPrice, formatVND } from './utils/calculator';
 import { generateShortFormulaSummary } from './utils/shortSummary';
 import { parseSmartDate, parseSmartPrice } from './utils/pasteParser';
+import { classifyProductFromText } from './utils/productClassifier';
 import { Calculator, Copy, Check, X } from 'lucide-react';
 
 const getTodayString = () => new Date().toISOString().split('T')[0];
 
-const getPastDateString = (daysAgo: number) => {
-  const d = new Date();
-  d.setDate(d.getDate() - daysAgo);
-  return d.toISOString().split('T')[0];
-};
-
 const INITIAL_INPUTS: CalculationInputs = {
   category: 'iphone_ipad',
   conditionAtPurchase: 'new',
-  purchaseDate: getPastDateString(15),
+  purchaseDate: '',
   returnDate: getTodayString(),
-  purchasePrice: 28990000,
-  currentMarketPrice: 27500000,
+  purchasePrice: 0,
+  currentMarketPrice: 0,
   priceBasis: 'min_of_both',
   cosmeticGrade: 'like_new',
   cosmeticDeductionPercent: 0,
@@ -38,7 +33,7 @@ const INITIAL_INPUTS: CalculationInputs = {
   batteryDeductionAmount: 0,
   customRepairCost: 0,
   expectedProfitMarginPercent: 0,
-  productName: 'iPhone 15 Pro 128GB Titan Tự Nhiên',
+  productName: '',
   customerName: '',
   customerPhone: '',
   productSerial: '',
@@ -51,6 +46,8 @@ const INITIAL_INPUTS: CalculationInputs = {
   isIneligible30Days: false,
   isCompanyVat: false,
   isDifferentRegion: false,
+  exchangeProductPrice: 0,
+  exchangeProductName: '',
 };
 
 export default function App() {
@@ -120,10 +117,27 @@ export default function App() {
     if (!raw) return;
 
     const updates: Partial<CalculationInputs> = {};
-    const dateMatch = raw.match(/\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}/);
+    const classified = classifyProductFromText(raw, inputs.purchasePrice);
+
+    if (classified.cleanProductName) {
+      updates.productName = classified.cleanProductName;
+    }
+    if (classified.category) {
+      updates.category = classified.category;
+      updates.missingAccessoriesList = [];
+      updates.missingAccessoriesCount = 0;
+      updates.hasOriginalBox = true;
+    }
+    if (classified.condition) {
+      updates.conditionAtPurchase = classified.condition;
+    }
+
+    const dateMatch = raw.match(/\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}/);
     if (dateMatch) {
       const parsedDate = parseSmartDate(dateMatch[0]);
       if (parsedDate) updates.purchaseDate = parsedDate;
+    } else if (classified.detectedDate) {
+      updates.purchaseDate = classified.detectedDate;
     }
 
     // Match monetary value (at least 6 digits with optional separators or "tr/triệu")
@@ -131,21 +145,29 @@ export default function App() {
     if (priceMatch) {
       const parsedPrice = parseSmartPrice(priceMatch[0]);
       if (parsedPrice && parsedPrice > 0) updates.purchasePrice = parsedPrice;
+    } else if (classified.detectedPrice) {
+      updates.purchasePrice = classified.detectedPrice;
     }
 
     if (Object.keys(updates).length > 0) {
       setInputs((prev) => ({ ...prev, ...updates }));
       setIsInvoicePasteOpen(false);
       setInvoicePasteText('');
-      showToast('Đã trích xuất dữ liệu từ hóa đơn');
+      showToast(
+        classified.matchedLabel
+          ? `Đã điền & phân loại: ${classified.matchedLabel}`
+          : 'Đã trích xuất dữ liệu từ hóa đơn'
+      );
     } else {
-      showToast('Chưa tìm thấy ngày mua hoặc giá hợp lệ');
+      showToast('Chưa tìm thấy thông tin hợp lệ');
     }
   };
 
+  const hasInputData = Boolean(inputs.purchaseDate) && result.basePrice > 0;
+
   const handleMobileCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!result.isEligible || result.isNegotiated) {
+    if (!hasInputData || !result.isEligible || result.isNegotiated) {
       scrollToResult();
       return;
     }
@@ -159,10 +181,9 @@ export default function App() {
   const handleReset = () => {
     setInputs({
       ...INITIAL_INPUTS,
-      purchaseDate: getPastDateString(15),
       returnDate: getTodayString(),
     });
-    showToast('Đã đặt lại mặc định');
+    showToast('Đã xóa dữ liệu nhập');
   };
 
   const scrollToResult = () => {
@@ -203,6 +224,7 @@ export default function App() {
               <CalculationResultCard
                 inputs={inputs}
                 result={result}
+                onChangeInputs={setInputs}
                 onSaveToHistory={handleSaveToHistory}
                 onOpenReceipt={() => setIsReceiptOpen(true)}
               />
@@ -259,7 +281,7 @@ export default function App() {
           <div className="min-w-0 flex-1 cursor-pointer" onClick={scrollToResult}>
             <div className="flex items-center gap-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
               <span>Giá nhập trả đề xuất</span>
-              {result.isEligible && !result.isNegotiated && (
+              {hasInputData && result.isEligible && !result.isNegotiated && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono font-semibold text-[#15803D] dark:text-[#A7F3D0] tabular-nums">
@@ -270,14 +292,18 @@ export default function App() {
             </div>
             <div
               className={`font-display text-2xl font-extrabold tabular-nums truncate leading-tight ${
-                result.isEligible && !result.isNegotiated
+                !hasInputData && result.isEligible
+                  ? 'text-[#94A3B8] dark:text-[#64748B]'
+                  : result.isEligible && !result.isNegotiated
                   ? 'text-[#0F172A] dark:text-[#F1F5F9]'
                   : result.isNegotiated
                   ? 'text-[#B45309] dark:text-[#FDE68A]'
                   : 'text-[#BA1A1A] dark:text-[#FCA5A5]'
               }`}
             >
-              {result.isEligible && !result.isNegotiated
+              {!hasInputData && result.isEligible
+                ? '—'
+                : result.isEligible && !result.isNegotiated
                 ? formatVND(result.finalBuybackPrice)
                 : result.isNegotiated
                 ? 'Thỏa thuận'
@@ -296,7 +322,8 @@ export default function App() {
             <button
               type="button"
               onClick={handleMobileCopy}
-              className="min-h-10 px-4 rounded-lg bg-[#D70018] hover:bg-[#A90010] text-white text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors duration-120"
+              disabled={!hasInputData}
+              className="min-h-10 px-4 rounded-lg bg-[#D70018] hover:bg-[#A90010] disabled:opacity-45 disabled:cursor-not-allowed text-white text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors duration-120"
             >
               {mobileCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{mobileCopied ? 'Đã chép' : 'Sao chép'}</span>

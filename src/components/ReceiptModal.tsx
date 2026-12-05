@@ -193,10 +193,10 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           </table>
 
           {/* Grand total highlight */}
-          <div className="p-4 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] flex justify-between items-center mb-6">
+          <div className="p-4 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] flex justify-between items-center mb-5">
             <div>
               <div className="text-xs font-bold text-[#9F1239] uppercase tracking-wider">
-                Tổng tiền thanh toán cho khách hàng
+                Tổng tiền nhập trả trừ phí
               </div>
               <div className="text-[11px] text-[#475569] mt-0.5">
                 Tỷ lệ giữ giá {result.retentionRatePercent}% giá trị máy
@@ -206,6 +206,37 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               {formatVND(result.finalBuybackPrice)}
             </div>
           </div>
+
+          {/* Exchange Diff Summary (if swapping to another product) */}
+          {(inputs.exchangeProductPrice || 0) > 0 && (() => {
+            const targetPrice = inputs.exchangeProductPrice || 0;
+            const diff = targetPrice - result.finalBuybackPrice;
+            return (
+              <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] mb-5 text-xs space-y-1.5">
+                <div className="font-bold uppercase tracking-wider text-[#0F172A]">
+                  Quy đổi nhập đổi bù chênh
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#475569]">Giá sản phẩm đổi sang:</span>
+                  <span className="font-mono font-semibold tabular-nums">{formatVND(targetPrice)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#475569]">Trừ giá trị nhập trả:</span>
+                  <span className="font-mono font-semibold tabular-nums text-[#15803D]">
+                    -{formatVND(result.finalBuybackPrice)}
+                  </span>
+                </div>
+                <div className="flex justify-between pt-1.5 border-t border-dashed border-[#CBD5E1] text-sm font-bold">
+                  <span>
+                    {diff > 0 ? 'Khách cần bù thêm:' : diff < 0 ? 'Hoàn lại cho khách:' : 'Đổi ngang:'}
+                  </span>
+                  <span className={`font-mono tabular-nums ${diff > 0 ? 'text-[#A90010]' : 'text-[#15803D]'}`}>
+                    {formatVND(Math.abs(diff))}
+                  </span>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Staff notes */}
           {inputs.staffNotes && (

@@ -1,16 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, CheckCircle2, AlertCircle } from 'lucide-react';
 import { parseSmartDate, parseSmartPrice, formatDateToVN } from '../utils/pasteParser';
+import { classifyProductFromText } from '../utils/productClassifier';
 import { formatVND } from '../utils/calculator';
 
 interface QuickPasteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  type: 'date' | 'price';
+  type: 'date' | 'price' | 'product';
   title: string;
   fieldLabel: string;
   onApplyDate?: (isoDate: string) => void;
   onApplyPrice?: (price: number) => void;
+  onApplyProduct?: (rawText: string) => void;
   isDark?: boolean;
 }
 
@@ -22,6 +24,7 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
   fieldLabel,
   onApplyDate,
   onApplyPrice,
+  onApplyProduct,
 }) => {
   const [inputText, setInputText] = useState('');
   const [detectedResult, setDetectedResult] = useState<string | number | null>(null);
@@ -59,7 +62,7 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
         setDetectedResult(null);
         setIsValid(false);
       }
-    } else {
+    } else if (type === 'price') {
       const parsed = parseSmartPrice(text);
       if (parsed && parsed > 0) {
         setDetectedResult(parsed);
@@ -68,6 +71,14 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
         setDetectedResult(null);
         setIsValid(false);
       }
+    } else {
+      const classified = classifyProductFromText(text);
+      const parts: string[] = [];
+      if (classified.matchedLabel) parts.push(classified.matchedLabel);
+      if (classified.condition === 'used') parts.push('Hàng cũ');
+      if (classified.detectedPrice) parts.push(formatVND(classified.detectedPrice));
+      setDetectedResult(parts.length > 0 ? parts.join(' · ') : classified.cleanProductName);
+      setIsValid(true);
     }
   };
 
@@ -92,6 +103,11 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
             onClose();
           }, 220);
         }
+      } else if (type === 'product' && onApplyProduct) {
+        setTimeout(() => {
+          onApplyProduct(pasted);
+          onClose();
+        }, 220);
       }
     }
   };
@@ -102,6 +118,9 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
       onClose();
     } else if (type === 'price' && detectedResult && typeof detectedResult === 'number' && onApplyPrice) {
       onApplyPrice(detectedResult);
+      onClose();
+    } else if (type === 'product' && inputText.trim() && onApplyProduct) {
+      onApplyProduct(inputText.trim());
       onClose();
     }
   };
@@ -154,7 +173,9 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
               placeholder={
                 type === 'date'
                   ? 'VD: 29/09/2026 hoặc 29-09-2026'
-                  : 'VD: 25.000.000 hoặc 25 triệu'
+                  : type === 'price'
+                  ? 'VD: 25.000.000 hoặc 25 triệu'
+                  : 'VD: iPhone 16 Pro Max 256GB cũ, AirPods Pro 2...'
               }
               className="w-full min-h-10 px-3 py-2 text-sm font-mono tabular-nums font-semibold rounded-lg bg-[#F8FAFC] dark:bg-[#161F2E] border border-[#E2E8F0] dark:border-[#263244] text-[#0F172A] dark:text-[#F1F5F9] placeholder-[#94A3B8] focus:outline-none focus:border-[#A90010] dark:focus:border-[#FF6B78] focus:ring-1 focus:ring-[#A90010] dark:focus:ring-[#FF6B78]"
             />
@@ -162,19 +183,19 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
 
           {inputText && (
             <div
-              className={`px-3 py-2.5 rounded-lg border text-xs flex items-center justify-between ${
+              className={`px-3 py-2.5 rounded-lg border text-xs flex items-center justify-between gap-2 ${
                 isValid
                   ? 'bg-[#ECFDF5] dark:bg-[#064E3B] border-[#15803D]/30 text-[#065F46] dark:text-[#A7F3D0]'
                   : 'bg-[#FEF2F2] dark:bg-[#450A0A] border-[#BA1A1A]/30 text-[#991B1B] dark:text-[#FECACA]'
               }`}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 {isValid ? (
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                 ) : (
                   <AlertCircle className="w-4 h-4 shrink-0" />
                 )}
-                <span>
+                <span className="truncate">
                   {isValid ? (
                     <>
                       Nhận diện:{' '}
@@ -183,7 +204,7 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
                           ? formatDateToVN(detectedResult)
                           : type === 'price' && typeof detectedResult === 'number'
                           ? formatVND(detectedResult)
-                          : ''}
+                          : String(detectedResult || '')}
                       </strong>
                     </>
                   ) : (
@@ -191,7 +212,7 @@ export const QuickPasteModal: React.FC<QuickPasteModalProps> = ({
                   )}
                 </span>
               </div>
-              {isValid && <span className="font-semibold">Hợp lệ</span>}
+              {isValid && <span className="font-semibold shrink-0">Hợp lệ</span>}
             </div>
           )}
 

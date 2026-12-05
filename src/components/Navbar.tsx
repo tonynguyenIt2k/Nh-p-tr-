@@ -8,6 +8,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type WorkspaceTab = 'calculator' | 'matrix' | 'policy_table';
 
@@ -46,9 +47,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-5 h-14 flex items-center justify-between gap-3">
         {/* Brand + App Title */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-[#D70018] text-white flex items-center justify-center shrink-0">
-            <span className="font-display text-base font-extrabold leading-none">S</span>
-          </div>
+          <img
+            src="/pwa-192x192.png"
+            alt="Logo Định Giá Nhập Trả"
+            referrerPolicy="no-referrer"
+            className="w-8 h-8 rounded-lg object-cover shrink-0 shadow-xs"
+          />
           <div className="flex items-baseline gap-2.5 min-w-0">
             <h1 className="font-headline text-base sm:text-[17px] font-bold tracking-tight text-[#0F172A] dark:text-[#F1F5F9] truncate whitespace-nowrap">
               Định Giá Nhập Trả
@@ -88,6 +92,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Global Utility Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <PWAInstallButton />
+
           <button
             id="btn-open-invoice-paste"
             type="button"
