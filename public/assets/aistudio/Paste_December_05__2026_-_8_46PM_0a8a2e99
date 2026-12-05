@@ -1,0 +1,1092 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Định Giá Nhập Trả — CellphoneS POS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3974165a3a85c511===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-red': '#D70018',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#A90010',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D70018',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#FFF1F2',
+        'light-on-primary-tint': '#9F1239',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#005497',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0F2FE',
+        'light-on-tertiary-container': '#0C4A6E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F3F5F8',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F3F5F8',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-success-surface': '#ECFDF5',
+        'light-on-success-surface': '#065F46',
+        'light-warning-surface': '#FFFBEB',
+        'light-on-warning-surface': '#92400E',
+        'light-error-surface': '#FEF2F2',
+        'light-on-error-surface': '#991B1B',
+        'dark-primary': '#FF6B78',
+        'dark-on-primary': '#410002',
+        'dark-primary-container': '#D70018',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-primary-tint': '#3B0D14',
+        'dark-on-primary-tint': '#FDA4AF',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#7DD3FC',
+        'dark-on-tertiary': '#082F49',
+        'dark-tertiary-container': '#0C4A6E',
+        'dark-on-tertiary-container': '#E0F2FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1018',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1018',
+        'dark-surface-dim': '#070B11',
+        'dark-surface-bright': '#1E2736',
+        'dark-surface-container-lowest': '#111824',
+        'dark-surface-container-low': '#161F2E',
+        'dark-surface-container': '#1B2536',
+        'dark-surface-container-high': '#232F42',
+        'dark-surface-container-highest': '#2C3A50',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#263244',
+        'dark-success-surface': '#064E3B',
+        'dark-on-success-surface': '#A7F3D0',
+        'dark-warning-surface': '#451A03',
+        'dark-on-warning-surface': '#FDE68A',
+        'dark-error-surface': '#450A0A',
+        'dark-on-error-surface': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top POS Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-5 h-14 flex items-center justify-between gap-4">
+      <!-- Brand + App Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded bg-brand-red text-on-success flex items-center justify-center shrink-0">
+          <span class="font-display text-headline-md font-extrabold" data-design-text-token="headline-md">S</span>
+        </div>
+        <div class="flex items-baseline gap-2.5 min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="headline-md">
+            Định Giá Nhập Trả
+          </h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hidden xl:inline" data-design-text-token="body-sm">
+            CellphoneS POS
+          </span>
+        </div>
+      </div>
+
+      <!-- 3 Main Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Chế độ làm việc" class="inline-flex items-center p-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant gap-1">
+          <button type="button" role="tab" id="tab-tinh-gia" aria-selected="true" aria-controls="panel-tinh-gia" tabindex="0" class="pos-tab min-h-8 px-3.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tính Giá</span>
+          </button>
+          <button type="button" role="tab" id="tab-moc-ngay" aria-selected="false" aria-controls="panel-moc-ngay" tabindex="-1" class="pos-tab min-h-8 px-3.5 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Mốc Ngày</span>
+          </button>
+          <button type="button" role="tab" id="tab-bang-phi" aria-selected="false" aria-controls="panel-bang-phi" tabindex="-1" class="pos-tab min-h-8 px-3.5 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Bảng Phí</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Utility Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-open-paste" class="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">content_paste_go</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dán nhanh</span>
+        </button>
+        <button type="button" id="btn-open-policy" class="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">menu_book</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Quy chế</span>
+        </button>
+        <button type="button" id="btn-open-history" class="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">history</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Lịch sử</span>
+          <span id="history-count" class="font-mono text-body-sm tabular-nums px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">2</span>
+        </button>
+        <button type="button" id="btn-theme-toggle" aria-label="Chuyển giao diện Sáng / Tối" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-5 py-4">
+
+    <!-- TAB 1: TÍNH GIÁ -->
+    <section id="panel-tinh-gia" role="tabpanel" aria-labelledby="tab-tinh-gia">
+      <div class="grid grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT COLUMN (~62% -> 7/12 cols): 5 Input Blocks -->
+        <div class="col-span-7 flex flex-col gap-3.5">
+
+          <!-- BLOCK 01: Nhóm sản phẩm & Tình trạng mua -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 shadow-sm">
+            <header class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-body-sm tabular-nums font-semibold text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">01</span>
+                <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Nhóm sản phẩm &amp; Tình trạng mua</h2>
+              </div>
+              <span id="badge-test-window" class="font-body text-body-sm tabular-nums px-2 py-0.5 rounded-sm bg-light-success-surface dark:bg-dark-success-surface text-light-on-success-surface dark:text-dark-on-success-surface font-semibold" data-design-text-token="body-sm">
+                Bao test 30 ngày
+              </span>
+            </header>
+
+            <div class="grid grid-cols-12 gap-3 items-end">
+              <!-- Category Picker Trigger -->
+              <div class="col-span-8 flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Nhóm hàng hóa</span>
+                <button type="button" id="btn-open-category" class="w-full min-h-10 px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary flex items-center justify-between gap-2 text-left transition-colors duration-state-change">
+                  <div class="min-w-0">
+                    <span id="selected-cat-name" class="block font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Điện thoại / Tablet / MacBook</span>
+                    <span id="selected-cat-rule" class="block font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Phí đầu 20% • Tháng tiếp +5% • Hộp 5%</span>
+                  </div>
+                  <span class="material-symbols-outlined text-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+                </button>
+              </div>
+
+              <!-- Condition Toggle: Mới / Cũ -->
+              <div class="col-span-4 flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Tình trạng mua</span>
+                <div class="grid grid-cols-2 p-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant gap-1">
+                  <button type="button" data-condition="moi" class="cond-btn min-h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-label-lg transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Mới</span>
+                  </button>
+                  <button type="button" data-condition="cu" class="cond-btn min-h-8 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Cũ</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOCK 02: Thời gian sử dụng -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 shadow-sm">
+            <header class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-body-sm tabular-nums font-semibold text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">02</span>
+                <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Thời gian sử dụng</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="days-used-pill" class="font-body text-body-sm tabular-nums font-semibold px-2 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">
+                  Đã dùng: 45 ngày
+                </span>
+                <span id="month-tier-pill" class="font-body text-body-sm tabular-nums font-semibold px-2 py-0.5 rounded-sm bg-light-warning-surface dark:bg-dark-warning-surface text-light-on-warning-surface dark:text-dark-on-warning-surface" data-design-text-token="body-sm">
+                  Tháng thứ 2
+                </span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-2 gap-3 mb-2.5">
+              <!-- Ngày mua (exact 1 Dán button inside) -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Ngày mua hóa đơn</span>
+                <div class="relative flex items-center">
+                  <input type="text" id="input-buy-date" value="21/10/2026" placeholder="DD/MM/YYYY" class="w-full min-h-10 pl-3 pr-14 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <button type="button" data-paste-target="input-buy-date" class="btn-paste-one absolute right-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-body-sm font-semibold">
+                    <span data-design-text-token="body-sm">Dán</span>
+                  </button>
+                </div>
+              </label>
+
+              <!-- Ngày nhập trả (exact 1 Dán button inside) -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Ngày nhập trả</span>
+                <div class="relative flex items-center">
+                  <input type="text" id="input-return-date" value="05/12/2026" placeholder="DD/MM/YYYY" class="w-full min-h-10 pl-3 pr-14 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <button type="button" data-paste-target="input-return-date" class="btn-paste-one absolute right-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-body-sm font-semibold">
+                    <span data-design-text-token="body-sm">Dán</span>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <!-- Quick Date Milestone Chips -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1" data-design-text-token="body-sm">Mốc nhanh:</span>
+              <button type="button" data-days-offset="0" class="quick-date-btn px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">Hôm nay (0N)</button>
+              <button type="button" data-days-offset="7" class="quick-date-btn px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">7 ngày</button>
+              <button type="button" data-days-offset="15" class="quick-date-btn px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">15 ngày</button>
+              <button type="button" data-days-offset="30" class="quick-date-btn px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">30 ngày</button>
+              <button type="button" data-days-offset="45" class="quick-date-btn px-2.5 py-1 rounded-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint font-body text-body-sm tabular-nums font-semibold">45 ngày</button>
+              <button type="button" data-days-offset="90" class="quick-date-btn px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">90 ngày</button>
+            </div>
+          </article>
+
+          <!-- BLOCK 03: Giá mua hóa đơn, Giá bán hiện tại & Lựa chọn giá cơ sở -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 shadow-sm">
+            <header class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-body-sm tabular-nums font-semibold text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">03</span>
+                <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Giá hóa đơn, Giá hiện tại &amp; Giá cơ sở</h2>
+              </div>
+              <span id="base-price-summary" class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Cơ sở: 24.990.000đ
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-3 mb-3">
+              <!-- Giá mua hóa đơn (exact 1 Dán button inside) -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Giá mua hóa đơn (đ)</span>
+                <div class="relative flex items-center">
+                  <input type="text" inputmode="numeric" id="input-invoice-price" value="26.990.000" placeholder="0" class="w-full min-h-10 pl-3 pr-14 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <button type="button" data-paste-target="input-invoice-price" class="btn-paste-one absolute right-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-body-sm font-semibold">
+                    <span data-design-text-token="body-sm">Dán</span>
+                  </button>
+                </div>
+              </label>
+
+              <!-- Giá bán hiện tại (exact 1 Dán button inside) -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">Giá bán hiện tại (đ)</span>
+                <div class="relative flex items-center">
+                  <input type="text" inputmode="numeric" id="input-current-price" value="24.990.000" placeholder="0" class="w-full min-h-10 pl-3 pr-14 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <button type="button" data-paste-target="input-current-price" class="btn-paste-one absolute right-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-body-sm font-semibold">
+                    <span data-design-text-token="body-sm">Dán</span>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <!-- Base Price Selector -->
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="label-lg">Chọn giá cơ sở:</span>
+              <div class="grid grid-cols-3 flex-1 p-1 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant gap-1">
+                <button type="button" data-base="min" class="base-btn min-h-8 px-2 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-body-sm font-semibold">
+                  <span data-design-text-token="body-sm">Giá thấp hơn (Min)</span>
+                </button>
+                <button type="button" data-base="invoice" class="base-btn min-h-8 px-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-body-sm font-semibold">
+                  <span data-design-text-token="body-sm">Giá hóa đơn</span>
+                </button>
+                <button type="button" data-base="current" class="base-btn min-h-8 px-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-body-sm font-semibold">
+                  <span data-design-text-token="body-sm">Giá hiện tại</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOCK 04: BHMR & Kịch bản nhập trả -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 shadow-sm">
+            <header class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-body-sm tabular-nums font-semibold text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">04</span>
+                <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">BHMR &amp; Kịch bản nhập trả</h2>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="chk-bhmr" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Có gói BHMR (Hoàn theo tỷ lệ)</span>
+              </label>
+            </header>
+
+            <!-- 5 Kịch bản nhập trả -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+              <button type="button" data-scenario="nhu_cau" class="scen-btn text-left px-3 py-2 rounded border border-light-primary dark:border-dark-primary bg-light-primary-tint dark:bg-dark-primary-tint transition-colors duration-state-change">
+                <span class="block font-title text-title-sm text-light-on-primary-tint dark:text-dark-on-primary-tint" data-design-text-token="title-sm">1. Nhu cầu cá nhân</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Trừ khấu hao quy chế theo tháng</span>
+              </button>
+              <button type="button" data-scenario="loi_nsx" class="scen-btn text-left px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-outline transition-colors duration-state-change">
+                <span class="block font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">2. Lỗi NSX (Trong bao test)</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Hoàn 100% hoặc đổi máy mới</span>
+              </button>
+              <button type="button" data-scenario="trade_in" class="scen-btn text-left px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-outline transition-colors duration-state-change">
+                <span class="block font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">3. Thu cũ đổi mới (Trade-in)</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Ưu đãi giảm 5% phí nhập trả</span>
+              </button>
+              <button type="button" data-scenario="thoa_thuan" class="scen-btn text-left px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-outline transition-colors duration-state-change">
+                <span class="block font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">4. Ngoài quy chế (Thỏa thuận)</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Quản lý duyệt • Phí tối thiểu 25%</span>
+              </button>
+              <button type="button" data-scenario="huy_don" class="scen-btn sm:col-span-2 text-left px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-outline transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">5. Bảo hành quá hạn / Hủy đơn đặc biệt</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Hoàn 100% theo biên bản TTBH</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- 4 Tùy chọn đặc biệt -->
+            <div class="grid grid-cols-4 gap-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <label class="flex items-center gap-2 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <input type="checkbox" id="opt-sbuyback" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                <span class="font-label text-body-sm font-semibold text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">S-Buyback</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <input type="checkbox" id="opt-khong-du-dk" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                <span class="font-label text-body-sm font-semibold text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">≤30N Không ĐK</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <input type="checkbox" id="opt-vat-cty" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                <span class="font-label text-body-sm font-semibold text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">VAT Công ty</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <input type="checkbox" id="opt-trai-mien" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                <span class="font-label text-body-sm font-semibold text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Bán Trái Miền</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- BLOCK 05: Vỏ hộp & Phụ kiện thiếu -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-4 shadow-sm">
+            <header class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-body-sm tabular-nums font-semibold text-light-primary dark:text-dark-primary" data-design-text-token="body-sm">05</span>
+                <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Vỏ hộp &amp; Phụ kiện thiếu</h2>
+              </div>
+              <span id="deduction-box-summary" class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Đủ hộp &amp; phụ kiện (0đ)
+              </span>
+            </header>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-missing-box" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Thiếu vỏ hộp</span>
+                </div>
+                <span id="fee-box-label" class="font-mono text-body-sm tabular-nums text-light-error dark:text-dark-error" data-design-text-token="body-sm">-5%</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-missing-cable" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Thiếu cáp/sạc</span>
+                </div>
+                <span class="font-mono text-body-sm tabular-nums text-light-error dark:text-dark-error" data-design-text-token="body-sm">-250k</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" id="chk-missing-acc" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Phụ kiện khác</span>
+                </div>
+                <span class="font-mono text-body-sm tabular-nums text-light-error dark:text-dark-error" data-design-text-token="body-sm">-300k</span>
+              </label>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- RIGHT COLUMN (~38% -> 5/12 cols): Sticky Valuation Hero Panel -->
+        <aside class="col-span-5 sticky top-18">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-md">
+
+            <!-- Hero Valuation Header -->
+            <header class="pb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-lg">
+                  Giá nhập trả đề xuất
+                </span>
+                <span id="hero-status-tag" class="font-body text-body-sm font-semibold px-2 py-0.5 rounded-sm bg-light-success-surface dark:bg-dark-success-surface text-light-on-success-surface dark:text-dark-on-success-surface" data-design-text-token="body-sm">
+                  Hợp lệ • Đã làm tròn
+                </span>
+              </div>
+
+              <div class="mt-1.5 flex items-baseline justify-between gap-2">
+                <p id="hero-final-price" class="font-display text-display-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">
+                  18.743.000đ
+                </p>
+                <span id="hero-retention-pct" class="font-mono text-body-md tabular-nums font-semibold text-success dark:text-dark-on-success-surface" data-design-text-token="body-md">
+                  75.0%
+                </span>
+              </div>
+
+              <!-- Quick Formula 1-Tap Copy Block -->
+              <button type="button" id="btn-copy-formula" class="mt-3 w-full text-left p-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary group transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-label text-body-sm font-semibold text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                    Công thức nhanh (Chạm để sao chép)
+                  </span>
+                  <span class="material-symbols-outlined text-base text-light-primary dark:text-dark-primary" aria-hidden="true">content_copy</span>
+                </div>
+                <p id="hero-quick-formula" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface break-words" data-design-text-token="mono-md">
+                  24.990.000 - 25% (6.247.500) = 18.743.000đ
+                </p>
+              </button>
+            </header>
+
+            <!-- Financial Receipt Breakdown -->
+            <div class="py-3.5 flex flex-col gap-2 text-body-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Giá cơ sở áp dụng</span>
+                <span id="line-base-price" class="font-body text-body-md tabular-nums font-semibold text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">24.990.000đ</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="line-depreciation-label" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Khấu hao thời gian (25%)</span>
+                <span id="line-depreciation-val" class="font-body text-body-md tabular-nums font-semibold text-light-error dark:text-dark-error" data-design-text-token="body-md">-6.247.500đ</span>
+              </div>
+              <div id="row-options-adj" class="hidden flex items-center justify-between gap-2">
+                <span id="line-options-label" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Điều chỉnh tùy chọn</span>
+                <span id="line-options-val" class="font-body text-body-md tabular-nums font-semibold text-light-error dark:text-dark-error" data-design-text-token="body-md">0đ</span>
+              </div>
+              <div id="row-box-adj" class="hidden flex items-center justify-between gap-2">
+                <span id="line-box-label" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Thiếu hộp &amp; phụ kiện</span>
+                <span id="line-box-val" class="font-body text-body-md tabular-nums font-semibold text-light-error dark:text-dark-error" data-design-text-token="body-md">0đ</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Làm tròn nghìn đồng</span>
+                <span id="line-rounding" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">+500đ</span>
+              </div>
+            </div>
+
+            <!-- 3 Primary Action Buttons -->
+            <footer class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-3 gap-2">
+              <button type="button" id="btn-copy-summary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sao chép</span>
+              </button>
+              <button type="button" id="btn-open-print" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">receipt_long</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">In phiếu</span>
+              </button>
+              <button type="button" id="btn-save-history" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">bookmark_add</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Lưu</span>
+              </button>
+            </footer>
+
+          </article>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: MỐC NGÀY -->
+    <section id="panel-moc-ngay" role="tabpanel" aria-labelledby="tab-moc-ngay" class="hidden">
+      <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm">
+        <header class="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Bảng Mốc Ngày &amp; Lộ Trình Khấu Hao</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Tính tự động từ Ngày mua hóa đơn hiện tại theo quy chế nhóm hàng đang chọn.</p>
+          </div>
+          <span id="milestone-cat-badge" class="font-label text-label-lg px-3 py-1 rounded bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint" data-design-text-token="label-lg">Điện thoại / Tablet / MacBook</span>
+        </header>
+        <div id="milestones-grid" class="grid grid-cols-4 gap-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: BẢNG PHÍ -->
+    <section id="panel-bang-phi" role="tabpanel" aria-labelledby="tab-bang-phi" class="hidden">
+      <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-5 shadow-sm">
+        <header class="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Bảng Phí Khấu Hao &amp; Quy Chế Nhập Trả</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Tra cứu nhanh mức phí tháng đầu, lũy tiến tháng tiếp theo và phí thiếu vỏ hộp.</p>
+          </div>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <th class="py-2.5 px-3 font-label text-label-lg" data-design-text-token="label-lg">Nhóm sản phẩm</th>
+                <th class="py-2.5 px-3 font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Bao test (Mới/Cũ)</th>
+                <th class="py-2.5 px-3 font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Phí tháng đầu</th>
+                <th class="py-2.5 px-3 font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Tháng tiếp theo</th>
+                <th class="py-2.5 px-3 font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Thiếu vỏ hộp</th>
+              </tr>
+            </thead>
+            <tbody id="fee-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: Chọn nhóm hàng -->
+  <dialog id="modal-category" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-lg shadow-xl">
+    <header class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Chọn nhóm sản phẩm</h2>
+      <button type="button" data-close-dialog="modal-category" aria-label="Đóng" class="w-9 h-9 rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-4">
+      <input type="search" id="search-category" placeholder="Tìm nhóm hàng (VD: iPhone, Laptop, Âm thanh)..." class="w-full min-h-10 px-3 mb-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md">
+      <div id="category-list" class="flex flex-col gap-1.5 max-h-80 overflow-y-auto"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: Dán nhanh -->
+  <dialog id="modal-paste" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-lg shadow-xl">
+    <header class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Dán nhanh thông tin hóa đơn POS</h2>
+      <button type="button" data-close-dialog="modal-paste" aria-label="Đóng" class="w-9 h-9 rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-4 flex flex-col gap-3">
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Dán đoạn văn bản từ đơn hàng POS (chứa ngày mua DD/MM/YYYY và giá tiền) để tự động điền.</p>
+      <textarea id="quick-paste-area" rows="4" placeholder="VD: iPhone 16 Pro Max 256GB - Ngày mua: 21/10/2026 - Giá HĐ: 26.990.000đ" class="w-full p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-body-sm"></textarea>
+    </div>
+    <footer class="flex items-center justify-end gap-2 px-5 py-3 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <button type="button" data-close-dialog="modal-paste" class="min-h-10 px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Đóng</button>
+      <button type="button" id="btn-apply-quick-paste" class="min-h-10 px-4 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Phân tích &amp; Điền</button>
+    </footer>
+  </dialog>
+
+  <!-- MODAL 3: Bảng quy chế -->
+  <dialog id="modal-policy" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-xl shadow-xl">
+    <header class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Quy chế Nhập trả CellphoneS</h2>
+      <button type="button" data-close-dialog="modal-policy" aria-label="Đóng" class="w-9 h-9 rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-5 flex flex-col gap-3 text-body-md">
+      <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 class="font-title text-title-sm mb-1" data-design-text-token="title-sm">1. Nguyên tắc Giá cơ sở &amp; Làm tròn</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Mặc định tính trên giá thấp hơn giữa Giá hóa đơn và Giá bán hiện tại. Kết quả cuối cùng làm tròn đến hàng nghìn đồng.</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 class="font-title text-title-sm mb-1" data-design-text-token="title-sm">2. Các tùy chọn cộng/trừ đặc biệt</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">• S-Buyback: Hỗ trợ thêm +5% giá trị thu.<br>• ≤30N Không đủ ĐK: Áp dụng phí tối thiểu 20% nếu trong 30 ngày.<br>• VAT Công ty: Trừ 10% thuế GTGT theo quy định.<br>• Bán Trái Miền: Trừ thêm 5% phí vận chuyển nội bộ.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: Lịch sử -->
+  <dialog id="modal-history" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-lg shadow-xl">
+    <header class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Lịch sử định giá gần đây</h2>
+      <button type="button" data-close-dialog="modal-history" aria-label="Đóng" class="w-9 h-9 rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="history-list" class="p-4 flex flex-col gap-2 max-h-80 overflow-y-auto"></div>
+  </dialog>
+
+  <!-- MODAL 5: Phiếu in -->
+  <dialog id="modal-print" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-md shadow-xl">
+    <header class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Biên bản Định Giá Nhập Trả</h2>
+      <button type="button" data-close-dialog="modal-print" aria-label="Đóng" class="w-9 h-9 rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="print-preview-body" class="p-5 font-mono text-body-sm tabular-nums flex flex-col gap-2 bg-light-surface-container-low dark:bg-dark-surface-container-low"></div>
+    <footer class="flex items-center justify-end gap-2 px-5 py-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <button type="button" data-close-dialog="modal-print" class="min-h-10 px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Đóng</button>
+      <button type="button" id="btn-copy-receipt" class="min-h-10 px-4 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Sao chép biên bản</button>
+    </footer>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded bg-light-on-surface dark:bg-dark-on-surface text-light-surface-container-lowest dark:text-dark-surface shadow-lg font-label text-label-lg">
+    Đã sao chép vào khay nhớ tạm
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        { id: 'phone', name: 'Điện thoại / Tablet / MacBook', testMoi: 30, testCu: 15, month1: 20, nextMonth: 5, boxPct: 5 },
+        { id: 'laptop', name: 'Laptop Windows / PC / Màn hình', testMoi: 30, testCu: 15, month1: 20, nextMonth: 5, boxPct: 5 },
+        { id: 'watch', name: 'Đồng hồ thông minh (Apple Watch / Garmin)', testMoi: 30, testCu: 15, month1: 20, nextMonth: 5, boxPct: 5 },
+        { id: 'audio', name: 'Âm thanh (Tai nghe / Loa)', testMoi: 15, testCu: 15, month1: 25, nextMonth: 10, boxPct: 5 },
+        { id: 'acc', name: 'Phụ kiện chính hãng / Gia dụng', testMoi: 15, testCu: 7, month1: 30, nextMonth: 10, boxPct: 5 }
+      ];
+
+      const state = {
+        catId: 'phone',
+        condition: 'moi',
+        buyDate: '21/10/2026',
+        returnDate: '05/12/2026',
+        invoicePrice: 26990000,
+        currentPrice: 24990000,
+        baseMode: 'min',
+        bhmr: false,
+        scenario: 'nhu_cau',
+        sBuyback: false,
+        khongDuDk: false,
+        vatCty: false,
+        traiMien: false,
+        missingBox: false,
+        missingCable: false,
+        missingAcc: false,
+        history: [
+          { id: 1, title: 'Điện thoại / Tablet / MacBook (Mới)', price: 18743000, formula: '24.990.000 - 25% (6.247.500) = 18.743.000đ', time: '10:15' },
+          { id: 2, title: 'Laptop Windows (Cũ)', price: 14400000, formula: '18.000.000 - 20% (3.600.000) = 14.400.000đ', time: '09:42' }
+        ]
+      };
+
+      const fmtVND = (n) => Math.round(n).toLocaleString('vi-VN') + 'đ';
+      const fmtNum = (n) => Math.round(n).toLocaleString('vi-VN');
+      const parseNum = (s) => parseInt(String(s).replace(/\D/g, ''), 10) || 0;
+
+      function parseDateVN(str) {
+        const m = String(str).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (!m) return null;
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+      }
+      function formatDateVN(d) {
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        return dd + '/' + mm + '/' + d.getFullYear();
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.add('hidden'), 2000);
+      }
+
+      function copyText(txt, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        showToast(msg || 'Đã sao chép: ' + txt);
+      }
+
+      function compute() {
+        const cat = CATEGORIES.find(c => c.id === state.catId) || CATEGORIES[0];
+        const testWindow = state.condition === 'moi' ? cat.testMoi : cat.testCu;
+        const dBuy = parseDateVN(state.buyDate) || new Date(2026, 9, 21);
+        const dRet = parseDateVN(state.returnDate) || new Date(2026, 11, 5);
+        const days = Math.max(0, Math.round((dRet - dBuy) / 86400000));
+        const months = days <= testWindow ? 1 : Math.ceil(days / 30);
+
+        let basePrice = state.currentPrice;
+        if (state.baseMode === 'invoice') basePrice = state.invoicePrice;
+        else if (state.baseMode === 'min') basePrice = Math.min(state.invoicePrice || state.currentPrice, state.currentPrice || state.invoicePrice);
+
+        let depPct = 0;
+        if (state.scenario === 'loi_nsx' && days <= testWindow) depPct = 0;
+        else if (state.scenario === 'huy_don') depPct = 0;
+        else if (state.scenario === 'thoa_thuan') depPct = Math.max(25, cat.month1 + Math.max(0, months - 1) * cat.nextMonth);
+        else {
+          depPct = cat.month1 + Math.max(0, months - 1) * cat.nextMonth;
+          if (state.scenario === 'trade_in') depPct = Math.max(0, depPct - 5);
+        }
+        if (state.khongDuDk && days <= 30) depPct = Math.max(depPct, 20);
+
+        let optPct = 0;
+        if (state.sBuyback) optPct -= 5;
+        if (state.vatCty) optPct += 10;
+        if (state.traiMien) optPct += 5;
+
+        const depAmount = basePrice * (depPct / 100);
+        const optAmount = basePrice * (optPct / 100);
+        const boxFee = state.missingBox ? basePrice * (cat.boxPct / 100) : 0;
+        const cableFee = state.missingCable ? 250000 : 0;
+        const accFee = state.missingAcc ? 300000 : 0;
+        const totalBoxAcc = boxFee + cableFee + accFee;
+
+        const rawFinal = Math.max(0, basePrice - depAmount - optAmount - totalBoxAcc);
+        const finalPrice = Math.round(rawFinal / 1000) * 1000;
+        const roundDiff = finalPrice - rawFinal;
+        const retention = basePrice > 0 ? ((finalPrice / basePrice) * 100).toFixed(1) : '0.0';
+
+        let formulaParts = [fmtNum(basePrice)];
+        if (depPct > 0) formulaParts.push(`- ${depPct}% (${fmtNum(depAmount)})`);
+        if (optPct !== 0) formulaParts.push(`${optPct > 0 ? '-' : '+'} ${Math.abs(optPct)}% (${fmtNum(Math.abs(optAmount))})`);
+        if (totalBoxAcc > 0) formulaParts.push(`- ${fmtNum(totalBoxAcc)}`);
+        const formula = `${formulaParts.join(' ')} = ${fmtVND(finalPrice)}`;
+
+        // Update UI
+        document.getElementById('selected-cat-name').textContent = cat.name;
+        document.getElementById('selected-cat-rule').textContent = `Phí đầu ${cat.month1}% • Tháng tiếp +${cat.nextMonth}% • Hộp ${cat.boxPct}%`;
+        document.getElementById('badge-test-window').textContent = `Bao test ${testWindow} ngày`;
+        document.getElementById('days-used-pill').textContent = `Đã dùng: ${days} ngày`;
+        document.getElementById('month-tier-pill').textContent = days <= testWindow ? 'Trong bao test' : `Tháng thứ ${months}`;
+        document.getElementById('base-price-summary').textContent = `Cơ sở: ${fmtVND(basePrice)}`;
+        document.getElementById('fee-box-label').textContent = `-${cat.boxPct}%`;
+
+        const boxCount = (state.missingBox ? 1 : 0) + (state.missingCable ? 1 : 0) + (state.missingAcc ? 1 : 0);
+        document.getElementById('deduction-box-summary').textContent = boxCount === 0 ? 'Đủ hộp & phụ kiện (0đ)' : `Thiếu ${boxCount} mục (-${fmtVND(totalBoxAcc)})`;
+
+        document.getElementById('hero-final-price').textContent = fmtVND(finalPrice);
+        document.getElementById('hero-retention-pct').textContent = `${retention}%`;
+        document.getElementById('hero-quick-formula').textContent = formula;
+
+        document.getElementById('line-base-price').textContent = fmtVND(basePrice);
+        document.getElementById('line-depreciation-label').textContent = `Khấu hao thời gian (${depPct}%)`;
+        document.getElementById('line-depreciation-val').textContent = depAmount > 0 ? `-${fmtVND(depAmount)}` : '0đ';
+
+        const rowOpt = document.getElementById('row-options-adj');
+        if (optPct !== 0) {
+          rowOpt.classList.remove('hidden');
+          document.getElementById('line-options-label').textContent = `Điều chỉnh tùy chọn (${optPct > 0 ? '-' : '+'}${Math.abs(optPct)}%)`;
+          document.getElementById('line-options-val').textContent = `${optAmount > 0 ? '-' : '+'}${fmtVND(Math.abs(optAmount))}`;
+        } else rowOpt.classList.add('hidden');
+
+        const rowBox = document.getElementById('row-box-adj');
+        if (totalBoxAcc > 0) {
+          rowBox.classList.remove('hidden');
+          document.getElementById('line-box-val').textContent = `-${fmtVND(totalBoxAcc)}`;
+        } else rowBox.classList.add('hidden');
+
+        document.getElementById('line-rounding').textContent = (roundDiff >= 0 ? '+' : '') + fmtVND(roundDiff);
+        document.getElementById('history-count').textContent = String(state.history.length);
+
+        renderMilestones(cat, testWindow, dBuy);
+        return { cat, days, depPct, finalPrice, formula, basePrice };
+      }
+
+      function renderMilestones(cat, testWindow, dBuy) {
+        const grid = document.getElementById('milestones-grid');
+        document.getElementById('milestone-cat-badge').textContent = cat.name;
+        const milestones = [
+          { label: `Hết bao test (${testWindow}N)`, days: testWindow, pct: cat.month1 },
+          { label: 'Mốc Tháng 2 (60N)', days: 60, pct: cat.month1 + cat.nextMonth },
+          { label: 'Mốc Tháng 3 (90N)', days: 90, pct: cat.month1 + cat.nextMonth * 2 },
+          { label: 'Mốc Tháng 6 (180N)', days: 180, pct: cat.month1 + cat.nextMonth * 5 }
+        ];
+        grid.innerHTML = milestones.map(m => {
+          const dt = new Date(dBuy.getTime() + m.days * 86400000);
+          return `<div class="p-3.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">${m.label}</div>
+            <div class="font-headline text-headline-md tabular-nums mt-1">${formatDateVN(dt)}</div>
+            <div class="font-mono text-body-sm tabular-nums text-light-error dark:text-dark-error mt-1">Khấu hao: -${m.pct}%</div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderFeeTable() {
+        document.getElementById('fee-table-body').innerHTML = CATEGORIES.map(c => `
+          <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <td class="py-2.5 px-3 font-title text-title-sm">${c.name}</td>
+            <td class="py-2.5 px-3 font-mono text-body-md tabular-nums">${c.testMoi}N / ${c.testCu}N</td>
+            <td class="py-2.5 px-3 font-mono text-body-md tabular-nums text-light-error dark:text-dark-error">-${c.month1}%</td>
+            <td class="py-2.5 px-3 font-mono text-body-md tabular-nums">+${c.nextMonth}%/tháng</td>
+            <td class="py-2.5 px-3 font-mono text-body-md tabular-nums">-${c.boxPct}%</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderCategories(q = '') {
+        const list = document.getElementById('category-list');
+        const filtered = CATEGORIES.filter(c => c.name.toLowerCase().includes(q.toLowerCase()));
+        list.innerHTML = filtered.map(c => `
+          <button type="button" data-pick-cat="${c.id}" class="w-full text-left p-3 rounded border ${c.id === state.catId ? 'border-light-primary bg-light-primary-tint dark:bg-dark-primary-tint' : 'border-light-outline-variant dark:border-dark-outline-variant'} hover:border-light-primary">
+            <div class="font-title text-title-sm">${c.name}</div>
+            <div class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Bao test ${c.testMoi}N/${c.testCu}N • Tháng đầu ${c.month1}% • Tiếp +${c.nextMonth}%</div>
+          </button>
+        `).join('');
+        list.querySelectorAll('[data-pick-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.catId = btn.dataset.pickCat;
+            document.getElementById('modal-category').close();
+            compute();
+          });
+        });
+      }
+
+      function renderHistory() {
+        const list = document.getElementById('history-list');
+        list.innerHTML = state.history.map(h => `
+          <div class="p-3 rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-title text-title-sm truncate">${h.title}</div>
+              <div class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">${h.formula}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary">${fmtVND(h.price)}</div>
+              <div class="font-body text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">${h.time}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Tabs
+      document.querySelectorAll('.pos-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.pos-tab').forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active);
+            t.tabIndex = active ? 0 : -1;
+            t.className = active
+              ? 'pos-tab min-h-8 px-3.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-label-lg transition-colors duration-state-change'
+              : 'pos-tab min-h-8 px-3.5 py-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change';
+          });
+          document.querySelectorAll('[role="tabpanel"]').forEach(p => {
+            p.classList.toggle('hidden', p.id !== tab.getAttribute('aria-controls'));
+          });
+        });
+      });
+
+      // Theme Toggle
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Condition, Base, Scenario Toggles
+      document.querySelectorAll('.cond-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.condition = btn.dataset.condition;
+          document.querySelectorAll('.cond-btn').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'cond-btn min-h-8 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-label-lg transition-colors duration-state-change'
+              : 'cond-btn min-h-8 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change';
+          });
+          compute();
+        });
+      });
+
+      document.querySelectorAll('.base-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.baseMode = btn.dataset.base;
+          document.querySelectorAll('.base-btn').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'base-btn min-h-8 px-2 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary shadow-sm font-label text-body-sm font-semibold'
+              : 'base-btn min-h-8 px-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-body-sm font-semibold';
+          });
+          compute();
+        });
+      });
+
+      document.querySelectorAll('.scen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scenario = btn.dataset.scenario;
+          document.querySelectorAll('.scen-btn').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('border-light-primary', on);
+            b.classList.toggle('dark:border-dark-primary', on);
+            b.classList.toggle('bg-light-primary-tint', on);
+            b.classList.toggle('dark:bg-dark-primary-tint', on);
+            b.classList.toggle('border-light-outline-variant', !on);
+            b.classList.toggle('dark:border-dark-outline-variant', !on);
+            b.classList.toggle('bg-light-surface-container-low', !on);
+            b.classList.toggle('dark:bg-dark-surface-container-low', !on);
+          });
+          compute();
+        });
+      });
+
+      // Quick Date Chips
+      document.querySelectorAll('.quick-date-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const offset = Number(btn.dataset.daysOffset);
+          const dRet = parseDateVN(state.returnDate) || new Date(2026, 11, 5);
+          const dNew = new Date(dRet.getTime() - offset * 86400000);
+          state.buyDate = formatDateVN(dNew);
+          document.getElementById('input-buy-date').value = state.buyDate;
+          compute();
+        });
+      });
+
+      // Inputs
+      document.getElementById('input-buy-date').addEventListener('input', (e) => { state.buyDate = e.target.value; compute(); });
+      document.getElementById('input-return-date').addEventListener('input', (e) => { state.returnDate = e.target.value; compute(); });
+      ['input-invoice-price', 'input-current-price'].forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const v = parseNum(e.target.value);
+          e.target.value = v ? fmtNum(v) : '';
+          if (id === 'input-invoice-price') state.invoicePrice = v;
+          else state.currentPrice = v;
+          compute();
+        });
+      });
+
+      // Single Dán buttons
+      document.querySelectorAll('.btn-paste-one').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            const txt = await navigator.clipboard.readText();
+            const target = document.getElementById(btn.dataset.pasteTarget);
+            if (txt && target) {
+              target.value = txt.trim();
+              target.dispatchEvent(new Event('input'));
+              showToast('Đã dán dữ liệu');
+            }
+          } catch (_) {
+            showToast('Nhấn Ctrl+V vào ô để dán');
+          }
+        });
+      });
+
+      // Checkboxes
+      const mapChk = [
+        ['chk-bhmr', 'bhmr'], ['opt-sbuyback', 'sBuyback'], ['opt-khong-du-dk', 'khongDuDk'],
+        ['opt-vat-cty', 'vatCty'], ['opt-trai-mien', 'traiMien'],
+        ['chk-missing-box', 'missingBox'], ['chk-missing-cable', 'missingCable'], ['chk-missing-acc', 'missingAcc']
+      ];
+      mapChk.forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('change', (e) => { state[key] = e.target.checked; compute(); });
+      });
+
+      // Modals & Actions
+      document.querySelectorAll('[data-close-dialog]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.closeDialog).close());
+      });
+      document.getElementById('btn-open-category').addEventListener('click', () => { renderCategories(); document.getElementById('modal-category').showModal(); });
+      document.getElementById('search-category').addEventListener('input', (e) => renderCategories(e.target.value));
+      document.getElementById('btn-open-paste').addEventListener('click', () => document.getElementById('modal-paste').showModal());
+      document.getElementById('btn-open-policy').addEventListener('click', () => document.getElementById('modal-policy').showModal());
+      document.getElementById('btn-open-history').addEventListener('click', () => { renderHistory(); document.getElementById('modal-history').showModal(); });
+
+      document.getElementById('btn-apply-quick-paste').addEventListener('click', () => {
+        const raw = document.getElementById('quick-paste-area').value;
+        const dMatch = raw.match(/\d{1,2}\/\d{1,2}\/\d{4}/);
+        const pMatch = raw.match(/\d[\d\.]{5,}/);
+        if (dMatch) { state.buyDate = dMatch[0]; document.getElementById('input-buy-date').value = state.buyDate; }
+        if (pMatch) { const v = parseNum(pMatch[0]); state.invoicePrice = v; document.getElementById('input-invoice-price').value = fmtNum(v); }
+        document.getElementById('modal-paste').close();
+        compute();
+        showToast('Đã trích xuất dữ liệu từ hóa đơn');
+      });
+
+      document.getElementById('btn-copy-formula').addEventListener('click', () => copyText(document.getElementById('hero-quick-formula').textContent.trim()));
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        const res = compute();
+        copyText(`Đề xuất nhập trả (${res.cat.name}): ${fmtVND(res.finalPrice)} | ${res.formula}`);
+      });
+      document.getElementById('btn-save-history').addEventListener('click', () => {
+        const res = compute();
+        const now = new Date();
+        state.history.unshift({
+          id: Date.now(),
+          title: `${res.cat.name} (${state.condition === 'moi' ? 'Mới' : 'Cũ'})`,
+          price: res.finalPrice,
+          formula: res.formula,
+          time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
+        });
+        compute();
+        showToast('Đã lưu vào lịch sử định giá');
+      });
+
+      document.getElementById('btn-open-print').addEventListener('click', () => {
+        const res = compute();
+        document.getElementById('print-preview-body').innerHTML = `
+          <div class="flex justify-between"><span>HỆ THỐNG CELLPHONES</span><span>PHIẾU ĐỊNH GIÁ</span></div>
+          <div class="border-t border-dashed border-light-outline-variant my-1"></div>
+          <div>Nhóm hàng: ${res.cat.name}</div>
+          <div>Ngày mua: ${state.buyDate} (${res.days} ngày)</div>
+          <div>Giá cơ sở: ${fmtVND(res.basePrice)}</div>
+          <div>Công thức: ${res.formula}</div>
+          <div class="border-t border-dashed border-light-outline-variant my-1"></div>
+          <div class="text-headline-md font-bold flex justify-between"><span>GIÁ NHẬP TRẢ:</span><span>${fmtVND(res.finalPrice)}</span></div>
+        `;
+        document.getElementById('modal-print').showModal();
+      });
+
+      document.getElementById('btn-copy-receipt').addEventListener('click', () => {
+        copyText(document.getElementById('print-preview-body').innerText, 'Đã sao chép biên bản');
+      });
+
+      renderFeeTable();
+      compute();
+    })();
+  </script>
+
+
+</body></html>

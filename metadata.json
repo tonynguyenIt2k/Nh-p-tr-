@@ -1,0 +1,6 @@
+{
+  "name": "Công Cụ Tính Giá Nhập Trả",
+  "description": "Tính số tiền nhập trả, thu hồi máy theo chính sách khấu hao, ngày mua, giá thị trường và lợi nhuận kỳ vọng",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
